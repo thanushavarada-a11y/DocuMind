@@ -1,0 +1,25 @@
+# Backend API framework and ASGI server
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+python-multipart==0.0.34
+
+# Environment variable configuration
+pydantic-settings==2.16.4
+
+# Local persistent vector database (using external Gemini embeddings only)
+chromadb==1.5.9
+
+# Official Google Gemini SDK for both embeddings and LLM generation
+google-genai==3.8.0
+
+# Lightweight pure-Python PDF text extractor (no local ML models)
+pypdf==7.4.1
+
+# Frontend UI
+streamlit==1.68.0
+
+# HTTP client (used for API calls and FastAPI TestClient)
+httpx==0.29.0
+
+# Testing framework
+pytest==9.2.0

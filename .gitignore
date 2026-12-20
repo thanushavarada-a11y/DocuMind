@@ -1,0 +1,30 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local ChromaDB persistent vector store
+data/chroma_db/
+chroma_db/
+*.sqlite3
+
+# Uploaded/source PDF files (keep the empty folder tracked via .gitkeep)
+data/pdfs/*
+!data/pdfs/.gitkeep
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
