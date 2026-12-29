@@ -6,8 +6,8 @@ python-multipart==0.0.34
 # Environment variable configuration
 pydantic-settings==2.16.4
 
-# Local persistent vector database (using external Gemini embeddings only)
-chromadb==1.5.9
+# Numeric library for normalized float32 embeddings and cosine similarity
+numpy==2.5.5
 
 # Official Google Gemini SDK for both embeddings and LLM generation
 google-genai==3.8.0

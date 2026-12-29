@@ -14,10 +14,12 @@ __pycache__/
 *$py.class
 .pytest_cache/
 
-# Local ChromaDB persistent vector store
-data/chroma_db/
-chroma_db/
+# Local SQLite vector store (including WAL sidecar files)
+data/store/
 *.sqlite3
+*.db
+*.db-wal
+*.db-shm
 
 # Uploaded/source PDF files (keep the empty folder tracked via .gitkeep)
 data/pdfs/*

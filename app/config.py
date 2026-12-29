@@ -49,10 +49,16 @@ class Settings(BaseSettings):
         description="Number of most relevant document chunks to retrieve.",
     )
 
-    # Local directory where ChromaDB persists its vector index on disk.
-    chroma_dir: Path = Field(
-        default=Path("data/chroma_db"),
-        description="Directory path for ChromaDB persistent local storage.",
+    # Local SQLite file where the custom NumPy vector store persists chunks.
+    vector_db_path: Path = Field(
+        default=Path("data/store/documind.db"),
+        description="File path for the SQLite vector store database.",
+    )
+
+    # Current Gemini text embedding model (shared across ingestion and retrieval).
+    embedding_model: str = Field(
+        default="gemini-embedding-001",
+        description="Google Gemini model name used to generate text embeddings.",
     )
 
 
