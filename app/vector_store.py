@@ -8,7 +8,7 @@ computed as a plain NumPy dot product over the matching session rows.
 
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import logging
 from pathlib import Path
 import sqlite3
@@ -332,3 +332,25 @@ class VectorStore:
             ).fetchone()
 
         return int(row["total"]) if row is not None else 0
+
+    def delete_older_than(self, max_age_hours: int) -> int:
+        """Delete chunks created more than ``max_age_hours`` ago across all sessions."""
+        if max_age_hours <= 0:
+            raise ValueError(f"max_age_hours must be positive, got {max_age_hours}.")
+
+        cutoff_iso = (
+            datetime.now(timezone.utc) - timedelta(hours=max_age_hours)
+        ).isoformat()
+        with self._connect() as conn:
+            cursor = conn.execute(
+                "DELETE FROM chunks WHERE created_at < ?",
+                (cutoff_iso,),
+            )
+            deleted_count = int(cursor.rowcount)
+
+        logger.info(
+            "Purged %d expired chunk(s) older than %d hour(s).",
+            deleted_count,
+            max_age_hours,
+        )
+        return deleted_count

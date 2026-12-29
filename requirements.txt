@@ -1,7 +1,8 @@
-# Backend API framework and ASGI server
+# Backend API framework and plain pure-Python ASGI server (no [standard] extras)
 fastapi==0.165.0
-uvicorn[standard]==0.55.0
+uvicorn==0.55.0
 python-multipart==0.0.34
+slowapi==0.1.10
 
 # Environment variable configuration
 pydantic-settings==2.16.4
@@ -18,7 +19,7 @@ pypdf==7.4.1
 # Frontend UI
 streamlit==1.68.0
 
-# HTTP client (used for API calls and FastAPI TestClient)
+# HTTP client (used by Streamlit UI and FastAPI TestClient)
 httpx==0.29.0
 
 # Testing framework

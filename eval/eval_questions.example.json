@@ -1,0 +1,38 @@
+[
+  {
+    "question": "What are the main objectives described in the project overview?",
+    "expected_file": "sample_report.pdf",
+    "expected_pages": [1],
+    "answerable": true
+  },
+  {
+    "question": "Which methodology or algorithm is used for evaluation?",
+    "expected_file": "sample_report.pdf",
+    "expected_pages": [3, 4],
+    "answerable": true
+  },
+  {
+    "question": "What dataset size was used in the experiments?",
+    "expected_file": "sample_report.pdf",
+    "expected_pages": [5],
+    "answerable": true
+  },
+  {
+    "question": "What future improvements do the authors recommend?",
+    "expected_file": "lecture_notes.pdf",
+    "expected_pages": [8],
+    "answerable": true
+  },
+  {
+    "question": "What was the company's Q4 2029 stock price target?",
+    "expected_file": "",
+    "expected_pages": [],
+    "answerable": false
+  },
+  {
+    "question": "Who won the 1998 FIFA World Cup final?",
+    "expected_file": "",
+    "expected_pages": [],
+    "answerable": false
+  }
+]

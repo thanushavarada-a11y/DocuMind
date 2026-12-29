@@ -268,6 +268,12 @@ def _embed_batch_with_retry(
                     attempt + 1,
                     max_retries + 1,
                 )
+                if status_code == 429:
+                    from app.llm import GeminiRateLimitError
+
+                    raise GeminiRateLimitError(
+                        "Gemini API rate limit reached. Please try again in a minute."
+                    ) from exc
                 raise
 
             # Exponential backoff with random jitter to avoid retry storms.
@@ -295,6 +301,7 @@ def _create_gemini_client() -> tuple[Any, str]:
     """
     from app.config import get_settings
     from google import genai
+    from google.genai import types
 
     settings = get_settings()
     if not settings.gemini_api_key.strip():
@@ -302,7 +309,10 @@ def _create_gemini_client() -> tuple[Any, str]:
             "GEMINI_API_KEY is not configured. Set it in your .env file before ingesting."
         )
 
-    client = genai.Client(api_key=settings.gemini_api_key)
+    client = genai.Client(
+        api_key=settings.gemini_api_key,
+        http_options=types.HttpOptions(timeout=settings.llm_timeout_seconds * 1000),
+    )
     return client, settings.embedding_model
 
 
